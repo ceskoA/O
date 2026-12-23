@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prikaz studenata</title>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Ime</th>
+            <th>Email</th>
+            <th>Brisanje / Izmjena</th>
+        </tr>
+        <% student.forEach(s => { %>
+            <tr>
+                <td><%= s.id%></td>
+                <td><%= s.ime%></td>
+                <td><%= s.email%></td>
+                <td><form action="/student/<%= s.id %>/obrisi" method="POST">
+         <button type="submit" class="dugme opasno">Da, obriši</button>
+    </form>
+    </td>
+    <form action="/student/<%= s.id %>/edit" method="POST">
+         <button type="submit">Izmijeni</button>
+    </form>
+</td>
+
+            </tr>
+        <% }) %>
+    </table>
+
+
+</body>
+</html>
